@@ -1,0 +1,46 @@
+seed: 41
+mode: smoke
+
+data:
+  root: data/raw/oxford-iiit-pet/images
+  manifest: data/splits.json
+  train_fraction: 0.8
+  validation_fraction: 0.1
+  test_fraction: 0.1
+  split_seed: 41
+  train_seed: 43
+  validation_seed: 47
+  test_seed: 53
+  tile_size: 224
+
+model:
+  backbone: resnet18.a1_in1k
+  pretrained: true
+  tile_size: 224
+  d_model: 256
+  heads: 8
+  layers: 2
+  feedforward_dim: 512
+  dropout: 0.1
+
+loss:
+  name: cross_entropy
+  sinkhorn_iterations: 30
+  sinkhorn_temperature: 1.0
+
+training:
+  batch_size: 4
+  workers: 0
+  epochs: 10
+  accumulation_steps: 1
+  precision: auto
+  backbone_lr: 0.00001
+  head_lr: 0.0003
+  weight_decay: 0.01
+  gradient_clip_norm: 1.0
+  freeze_backbone_epochs: 1
+  early_stopping_patience: 3
+  output_dir: outputs/resnet18-baseline
+  checkpoint_every_epochs: 5
+  max_train_images: null
+  max_validation_images: null
